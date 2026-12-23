@@ -1,8 +1,8 @@
 # What makes a house in Xindian expensive?
 
-DSCP final project (EDA) by 卓俊毅 41447043S, 林蘭英.
+DSCP final project (EDA) by 卓俊毅 41447043S, 林蘭英 41457025O.
 
-We looked at 414 house sales in Xindian, New Taipei City (2012-2013) to see what changes the price: distance to the MRT, convenience stores, or house age.
+We looked at 414 house sales in Xindian, New Taipei City (2012-2013) to see what changes the price: distance to the MRT, convenience stores, or house age. One odd sale (117.5) was removed, so the results use 413.
 
 ![Price and distance](images/4_distance_curve.png)
 
@@ -15,6 +15,7 @@ We looked at 414 house sales in Xindian, New Taipei City (2012-2013) to see what
 - `xindian_house_prices.ipynb`: the full notebook
 - `index.html`: the GitHub page
 - `notebook.html`: the notebook as a web page
+- `requirements.txt`: the Python packages
 - `data/`: the dataset
 - `images/`: the charts
 
