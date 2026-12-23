@@ -7803,7 +7803,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="What-makes-a-house-in-Xindian-expensive?">What makes a house in Xindian expensive?<a class="anchor-link" href="#What-makes-a-house-in-Xindian-expensive?">¶</a></h1><p><strong>DSCP Final Project: Exploratory Data Analysis</strong><br/>
-卓俊毅 41447043S</p>
+卓俊毅 41447043S, 林蘭英</p>
 <p>Xindian (新店) is at the end of the green MRT line, just south of the NTNU Gongguan campus. Some houses there cost several times more per ping than others.</p>
 <h2 id="1.-Objective">1. Objective<a class="anchor-link" href="#1.-Objective">¶</a></h2><ol>
 <li>Does living close to the MRT make a house more expensive, and by how much?</li>
@@ -8137,7 +8137,7 @@ Repeated rows: 0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The data has no missing values and no repeated rows. One house sold for 117.5, while the next highest price is 78.3. One strange sale can pull the model, so I remove it. The other 413 houses stay.</p>
+<p>The data has no missing values and no repeated rows. One house sold for 117.5, while the next highest price is 78.3. One strange sale can pull the model, so we remove it. The other 413 houses stay.</p>
 </div>
 </div>
 </div>
@@ -8226,7 +8226,7 @@ Repeated rows: 0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The dark dots (expensive) are packed in one area. The light dots (cheap) are spread around the edges. So location matters. Next I check whether the MRT explains it.</p>
+<p>The dark dots (expensive) are packed in one area. The light dots (cheap) are spread around the edges. So location matters. Next we check whether the MRT explains it.</p>
 </div>
 </div>
 </div>
@@ -8405,7 +8405,7 @@ Correlation of price with log(distance): -0.76
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The points follow a curve, not a straight line. Going from 200 m to 400 m hurts the price about as much as going from 2 km to 4 km. That is why I use the <strong>log</strong> of the distance in the model.</p>
+<p>The points follow a curve, not a straight line. Going from 200 m to 400 m hurts the price about as much as going from 2 km to 4 km. That is why we use the <strong>log</strong> of the distance in the model.</p>
 </div>
 </div>
 </div>
@@ -8488,7 +8488,7 @@ Correlation of stores with log(distance): -0.69
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Stores look important at first, with a correlation of 0.61. But areas near the MRT also have more stores, so the two are mixed together.</p>
-<p>To separate them, I read <strong>across a row</strong>, where the distance is about the same. From fewest to most stores, the price moves by only a few points in most rows (over 2 km is the exception). Reading <strong>down a column</strong>, it drops by about 24 to 26 points in the first two columns. So most of the "store effect" is really the MRT effect.</p>
+<p>To separate them, we read <strong>across a row</strong>, where the distance is about the same. From fewest to most stores, the price moves by only a few points in most rows (over 2 km is the exception). Reading <strong>down a column</strong>, it drops by about 24 to 26 points in the first two columns. So most of the "store effect" is really the MRT effect.</p>
 </div>
 </div>
 </div>
@@ -8579,9 +8579,9 @@ age_group
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Algorithm:-predict-the-price">5. Algorithm: predict the price<a class="anchor-link" href="#5.-Algorithm:-predict-the-price">¶</a></h2><p>I use <strong>linear regression</strong>. It finds the numbers $b$ that make the total squared error as small as possible:</p>
+<h2 id="5.-Algorithm:-predict-the-price">5. Algorithm: predict the price<a class="anchor-link" href="#5.-Algorithm:-predict-the-price">¶</a></h2><p>We use <strong>linear regression</strong>. It finds the numbers $b$ that make the total squared error as small as possible:</p>
 <p>$$b = (X^T X)^{-1} X^T y$$</p>
-<p>I wrote it myself with NumPy. I test it with <strong>5-fold cross-validation</strong>, so every house is predicted by a model that has not seen it. I compare four models, from simple to complex:</p>
+<p>We wrote it ourselves with NumPy. We test it with <strong>5-fold cross-validation</strong>, so every house is predicted by a model that has not seen it. We compare four models, from simple to complex:</p>
 <table>
 <thead>
 <tr>
@@ -8824,10 +8824,10 @@ age_group
 <ul>
 <li>The data is from 2012-2013, so these are not today's prices.</li>
 <li>The model guesses too low for all 18 houses above 60. The data has no floor number, house size, or building type, which may explain them.</li>
-<li>I removed one house (117.5). A model cannot learn much from a single sale like that.</li>
+<li>We removed one house (117.5). A model cannot learn much from a single sale like that.</li>
 <li>This shows that price and distance move together. It does not prove that the MRT alone causes the price.</li>
 </ul>
-<p><strong>What I learned:</strong> a high correlation can be misleading. Stores had a correlation of 0.61 with price, but most of it went away when I compared houses at the same distance.</p>
+<p><strong>What we learned:</strong> a high correlation can be misleading. Stores had a correlation of 0.61 with price, but most of it went away when we compared houses at the same distance.</p>
 <p><strong>Data source:</strong> Yeh, I-C. (2018). <em>Real Estate Valuation</em> [Dataset]. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5J30W">https://doi.org/10.24432/C5J30W</a> (CC BY 4.0)</p>
 </div>
 </div>

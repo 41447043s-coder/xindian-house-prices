@@ -16,8 +16,8 @@ td:nth-child(n+2),th:nth-child(n+2){text-align:right;font-variant-numeric:tabula
 footer{margin-top:48px;padding-top:16px;border-top:1px solid #d8dee4;color:#59636e;font-size:15px}
 </style></head><body><main>
 <h1>What makes a house in Xindian expensive?</h1>
-<p class="by">DSCP final project by 卓俊毅 41447043S · <a href="notebook.html">Full notebook with code</a></p>
-<p>I looked at 414 house sales in Xindian (新店), New Taipei City, from August 2012 to July 2013. I wanted to know what changes the price: the MRT, convenience stores, or the age of the house. I removed one odd sale (117.5), so 413 are left. Prices are in 10,000 NTD per ping.</p>
+<p class="by">DSCP final project by 卓俊毅 41447043S, 林蘭英 · <a href="notebook.html">Full notebook with code</a></p>
+<p>We looked at 414 house sales in Xindian (新店), New Taipei City, from August 2012 to July 2013. We wanted to know what changes the price: the MRT, convenience stores, or the age of the house. We removed one odd sale (117.5), so 413 are left. Prices are in 10,000 NTD per ping.</p>
 <img src="images/flowchart.png" alt="Flowchart: load, check, explore, model, test, answer">
 <h2>Expensive houses sit together</h2>
 <p>Dark dots are expensive and light dots are cheap. The expensive ones are packed in one area.</p>
@@ -32,7 +32,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid #d8dee4;color:#5963
 <p>Houses under 10 years old cost the most, and the cheapest are 20 to 25 years old. The oldest houses cost more than those, probably because 72% of them are within 600 m of the MRT.</p>
 <img src="images/6_age.png" alt="Median price by house age">
 <h2>Can a model guess the price?</h2>
-<p>I wrote a linear regression and tested it on houses it had not seen (5-fold cross-validation).</p>
+<p>We wrote a linear regression and tested it on houses it had not seen (5-fold cross-validation).</p>
 <table><tr><th>Model</th><th>Average error</th><th>R²</th></tr>
 <tr><td>Always guess the average</td><td>10.59</td><td>0.00</td></tr>
 <tr><td>Distance</td><td>7.07</td><td>0.48</td></tr>
@@ -40,7 +40,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid #d8dee4;color:#5963
 <tr><td>Log distance + age + stores</td><td>5.83</td><td>0.63</td></tr></table>
 <img class="small" src="images/7_predicted_vs_real.png" alt="Predicted price against real price">
 <p>The best model works well for normal houses. For all 18 houses above 60, its guess is too low. The data has no floor number, size, or building type, which may be why.</p>
-<h2>What I learned</h2>
-<p>A high correlation can be misleading. Stores had a correlation of 0.61 with price, but most of it went away when I compared houses at the same distance. The data is also from 2012 and 2013, so these are not today's prices.</p>
+<h2>What we learned</h2>
+<p>A high correlation can be misleading. Stores had a correlation of 0.61 with price, but most of it went away when we compared houses at the same distance. The data is also from 2012 and 2013, so these are not today's prices.</p>
 <footer>Data: Yeh, I-C. (2018). <em>Real Estate Valuation</em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5J30W">doi.org/10.24432/C5J30W</a> (CC BY 4.0)</footer>
 </main></body></html>
